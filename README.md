@@ -110,11 +110,15 @@ Um teste de integração (`FluxoCompletoDeAssinaturaTest`) sobe o contexto Sprin
 
 ## Deploy no Render
 
-O repositório já tem um `render.yaml` (Blueprint). No dashboard do Render:
+O Render não tem um runtime nativo de Java — por isso o serviço roda via **Docker** (`Dockerfile` na raiz, build multi-stage: compila com Maven numa imagem, roda só o `.jar` numa imagem JRE enxuta).
+
+O repositório já tem um `render.yaml` (Blueprint) configurado com `runtime: docker`. No dashboard do Render:
 
 1. **New → Blueprint**, aponte para este repositório.
-2. O Render detecta o `render.yaml` e configura o build (`./mvnw clean package -DskipTests`) e o start (`java -jar target/rubrica-0.1.0.jar`) sozinho.
+2. O Render detecta o `render.yaml` e o `Dockerfile` sozinho — não precisa configurar build/start command manualmente.
 3. Configure as variáveis de ambiente (veja a seção abaixo) antes do primeiro deploy.
+
+Testado localmente antes do deploy: `docker build -t rubrica . && docker run -p 8080:8080 rubrica` — sobe, gera e assina PDF corretamente dentro do container.
 
 ### Variáveis de ambiente importantes
 

@@ -34,7 +34,26 @@
     .cargo-signatario { font-family: Helvetica, Arial, sans-serif; font-size: 8pt; color: #5a5a5a; margin-top: 2px; }
     .data-assinatura { font-style: italic; font-size: 8.5pt; color: #5a5a5a; margin-top: 4px; }
 
-    .certificado { width: 100%; border-collapse: collapse; margin-top: 30px; border: 1px solid #1a1a1a; }
+    .marca-dagua {
+        position: fixed;
+        top: 45%;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        z-index: -1;
+    }
+    .marca-dagua span {
+        display: inline-block;
+        font-family: 'Times New Roman', Times, serif;
+        font-weight: bold;
+        font-size: 34pt;
+        letter-spacing: 2px;
+        color: #f0f0f0;
+        transform: rotate(-32deg);
+        white-space: nowrap;
+    }
+
+    .certificado { width: 100%; border-collapse: collapse; margin-top: 30px; border: 1px solid #1a1a1a; page-break-inside: avoid; }
     .certificado td { padding: 14px; vertical-align: top; }
     .certificado .col-texto { width: 75%; }
     .certificado .col-qr { width: 25%; text-align: center; border-left: 1px solid #d8d8d8; }
@@ -48,6 +67,8 @@
 </style>
 </head>
 <body>
+
+    <div class="marca-dagua"><span>Documento Assinado Eletronicamente</span></div>
 
     <table class="timbre-tabela">
         <tr>

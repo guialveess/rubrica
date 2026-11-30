@@ -1,11 +1,10 @@
 services:
   - type: web
     name: rubrica
-    runtime: java
+    runtime: docker
     plan: free
     region: oregon
-    buildCommand: ./mvnw clean package -DskipTests
-    startCommand: java -jar target/rubrica-0.1.0.jar
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /api/chave-publica
     envVars:
       - key: URL_BASE_VERIFICACAO

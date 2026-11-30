@@ -1,0 +1,7 @@
+target/
+data/
+.git/
+.idea/
+*.iml
+.vscode/
+.DS_Store
