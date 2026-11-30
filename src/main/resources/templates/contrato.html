@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"/>
+<style>
+    @page { size: A4; margin: 16mm 18mm; }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif; font-size: 11pt; color: #1a1a1a; }
+
+    .timbre-tabela { width: 100%; border-collapse: collapse; border-bottom: 1px solid #1a1a1a; padding-bottom: 8px; margin-bottom: 14px; }
+    .timbre-tabela td { vertical-align: middle; padding-bottom: 8px; }
+    .timbre-tabela img { height: 26px; }
+    .timbre-nome { font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 13pt; padding-left: 8px; }
+    .timbre-meta { text-align: right; font-family: Courier, 'Courier New', monospace; font-size: 8pt; color: #5a5a5a; line-height: 1.5; }
+    .timbre-meta b { color: #1a1a1a; }
+
+    .conteudo-contrato { font-size: 10.5pt; line-height: 1.55; text-align: justify; }
+    .conteudo-contrato h1 { font-size: 15pt; text-align: center; text-transform: uppercase; margin: 0 0 4px; }
+    .conteudo-contrato .subtitulo { display: block; text-align: center; font-family: Courier, monospace; font-size: 8pt; color: #5a5a5a; margin-bottom: 16px; }
+    .conteudo-contrato h2 { font-size: 10.5pt; text-transform: uppercase; border-bottom: 1px solid #d8d8d8; padding-bottom: 3px; margin: 14px 0 6px; }
+    .conteudo-contrato p { margin: 0 0 8px; }
+    .conteudo-contrato table.partes { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+    .conteudo-contrato table.partes td { width: 50%; border: 1px solid #d8d8d8; padding: 8px; vertical-align: top; font-family: Helvetica, Arial, sans-serif; font-size: 9pt; }
+    .conteudo-contrato table.partes .rotulo { font-weight: bold; letter-spacing: 1px; font-size: 8pt; text-transform: uppercase; display: block; margin-bottom: 4px; }
+    .conteudo-contrato table.partes .nome-parte { font-family: 'Times New Roman', serif; font-weight: bold; font-size: 11pt; display: block; margin-bottom: 3px; }
+
+    .bloco-assinaturas { width: 100%; border-collapse: collapse; margin-top: 40px; }
+    .bloco-assinaturas td { width: 50%; text-align: center; padding: 0 14px; vertical-align: top; }
+    .rubrica { font-family: 'Sacramento', cursive; font-size: 24pt; color: #1d2d50; }
+    .linha-assinatura { border-top: 1px solid #1a1a1a; margin-top: 4px; padding-top: 6px; }
+    .papel { font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 8pt; letter-spacing: 1px; text-transform: uppercase; color: #5a5a5a; }
+    .nome-signatario { font-size: 10.5pt; font-weight: bold; margin-top: 2px; }
+    .cargo-signatario { font-family: Helvetica, Arial, sans-serif; font-size: 8pt; color: #5a5a5a; margin-top: 2px; }
+    .data-assinatura { font-style: italic; font-size: 8.5pt; color: #5a5a5a; margin-top: 4px; }
+
+    .certificado { width: 100%; border-collapse: collapse; margin-top: 30px; border: 1px solid #1a1a1a; }
+    .certificado td { padding: 14px; vertical-align: top; }
+    .certificado .col-texto { width: 75%; }
+    .certificado .col-qr { width: 25%; text-align: center; border-left: 1px solid #d8d8d8; }
+    .titulo-cert { font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 9pt; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 1px solid #d8d8d8; padding-bottom: 6px; margin-bottom: 8px; }
+    .linha-cert { font-family: Courier, 'Courier New', monospace; font-size: 8.5pt; margin-bottom: 6px; word-break: break-all; }
+    .rotulo-cert { display: block; font-family: Helvetica, Arial, sans-serif; font-size: 7.5pt; color: #5a5a5a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1px; }
+    .base-legal { font-family: Helvetica, Arial, sans-serif; font-size: 7.5pt; color: #5a5a5a; line-height: 1.5; margin-top: 8px; }
+    .qrcode-legenda { font-family: Helvetica, Arial, sans-serif; font-size: 7pt; color: #5a5a5a; margin-top: 4px; line-height: 1.4; }
+
+    .rodape { margin-top: 24px; border-top: 1px solid #d8d8d8; padding-top: 6px; font-family: Courier, monospace; font-size: 7.5pt; color: #5a5a5a; }
+</style>
+</head>
+<body>
+
+    <table class="timbre-tabela">
+        <tr>
+            <td style="width: 60%;">
+                <img th:src="${logoBase64}" alt="ContratAI"/>
+                <span class="timbre-nome">ContratAI</span>
+            </td>
+            <td class="timbre-meta" style="width: 40%;">
+                Contrato N&#176; <b th:text="${numeroContrato}">CONT-0000</b><br/>
+                Emitido em <b th:text="${dataEmissao}">01/01/2026</b>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Conteudo do contrato propriamente dito (clausulas) e montado por
+         quem chama este servico - o microsservico so adiciona a camada
+         de assinatura e certificacao em cima. -->
+    <div class="conteudo-contrato" th:utext="${conteudoOriginal}">
+        Conteudo do contrato...
+    </div>
+
+    <table class="bloco-assinaturas" th:if="${assinado}">
+        <tr>
+            <td>
+                <div class="rubrica" th:text="${contratante.nome}">Nome Contratante</div>
+                <div class="linha-assinatura">
+                    <div class="papel">Contratante</div>
+                    <div class="nome-signatario" th:text="${contratante.nome}">Nome</div>
+                    <div class="cargo-signatario" th:text="${contratante.cargo} + ' — ' + ${contratante.empresa}">Cargo — Empresa</div>
+                    <div class="data-assinatura" th:text="'Assinado eletronicamente em ' + ${dataAssinatura}">Assinado em</div>
+                </div>
+            </td>
+            <td>
+                <div class="rubrica" th:text="${contratada.nome}">Nome Contratada</div>
+                <div class="linha-assinatura">
+                    <div class="papel">Contratada</div>
+                    <div class="nome-signatario" th:text="${contratada.nome}">Nome</div>
+                    <div class="cargo-signatario" th:text="${contratada.cargo} + ' — ' + ${contratada.empresa}">Cargo — Empresa</div>
+                    <div class="data-assinatura" th:text="'Assinado eletronicamente em ' + ${dataAssinatura}">Assinado em</div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <table class="certificado" th:if="${assinado}">
+        <tr>
+            <td class="col-texto">
+                <div class="titulo-cert">Certificado de Assinatura Digital</div>
+                <div class="linha-cert"><span class="rotulo-cert">Algoritmo</span><span th:text="${algoritmo}">RSA-2048 com SHA-256</span></div>
+                <div class="linha-cert"><span class="rotulo-cert">Hash do documento (SHA-256)</span><span th:text="${hashDocumento}">...</span></div>
+                <div class="linha-cert"><span class="rotulo-cert">ID da transacao</span><span th:text="${idTransacao}">...</span></div>
+                <p class="base-legal">
+                    Este documento foi assinado eletronicamente, com validade juridica nos termos do
+                    art. 10, &sect; 2&#176;, da Medida Provisoria n&#176; 2.200-2/2001. A integridade deste
+                    documento pode ser conferida a qualquer momento atraves do hash acima ou do codigo
+                    de verificacao ao lado.
+                </p>
+            </td>
+            <td class="col-qr">
+                <img th:src="${qrCodeBase64}" width="80" height="80" alt="QR Code de verificacao"/>
+                <div class="qrcode-legenda">Escaneie para verificar a autenticidade deste contrato</div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="rodape" th:text="${assinado} ? ('ContratAI · ' + ${urlVerificacao}) : 'ContratAI · Rascunho - ainda nao assinado'">
+        ContratAI
+    </div>
+
+</body>
+</html>

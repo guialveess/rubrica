@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: rubrica
+    runtime: java
+    plan: free
+    region: oregon
+    buildCommand: ./mvnw clean package -DskipTests
+    startCommand: java -jar target/rubrica-0.1.0.jar
+    healthCheckPath: /api/chave-publica
+    envVars:
+      - key: URL_BASE_VERIFICACAO
+        sync: false
+      - key: ASSINATURA_CHAVE_PRIVADA_BASE64
+        sync: false
+      - key: ASSINATURA_CHAVE_PUBLICA_BASE64
+        sync: false
